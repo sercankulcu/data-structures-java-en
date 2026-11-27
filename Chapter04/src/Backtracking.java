@@ -16,14 +16,14 @@ public class Backtracking {
 	}
 
 	// Each level picks one of the remaining letters: n! permutations
-	static void perm(char[] ch, boolean[] used, StringBuilder s) {
-		if (s.length() == ch.length) { // base case
+	static void perm(char[] c, boolean[] used, StringBuilder s) {
+		if (s.length() == c.length) { // base case
 			System.out.print(s + " "); return;
 		}
-		for (int k = 0; k < ch.length; k++) {
+		for (int k = 0; k < c.length; k++) {
 			if (used[k]) continue;       // letter already used
-			used[k] = true; s.append(ch[k]); // choose
-			perm(ch, used, s);
+			used[k] = true; s.append(c[k]); // choose
+			perm(c, used, s);
 			used[k] = false;             // undo
 			s.deleteCharAt(s.length() - 1);
 		}
@@ -33,8 +33,8 @@ public class Backtracking {
 		subsets(new int[]{1, 2, 3}, 0, new ArrayList<>());
 		System.out.println();   // [1, 2, 3] [1, 2] [1, 3] [1] [2, 3] [2] [3] []
 
-		char[] ch = {'A', 'B', 'C'};
-		perm(ch, new boolean[ch.length], new StringBuilder());
+		char[] c = {'A', 'B', 'C'};
+		perm(c, new boolean[c.length], new StringBuilder());
 		System.out.println();   // ABC ACB BAC BCA CAB CBA
 	}
 }

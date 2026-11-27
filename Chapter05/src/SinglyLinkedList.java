@@ -128,13 +128,13 @@ public class SinglyLinkedList {
 
 	// Length - counts by traversing: O(n) (size() is O(1))
 	int listLength() {
-		int count = 0;
+		int length = 0;
 		Node temp = head;
 		while (temp != null) {
-			count++;
+			length++;
 			temp = temp.next;
 		}
-		return count;
+		return length;
 	}
 
 	// Traverse and print - O(n)

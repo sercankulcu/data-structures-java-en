@@ -9,7 +9,7 @@ public class SortedArrayPQ<E> {
 	static class Item<T> {
 		T data;
 		int priority;
-		Item(T v, int p) { data = v; priority = p; }
+		Item(T d, int p) { data = d; priority = p; }
 	}
 
 	@SuppressWarnings("unchecked")

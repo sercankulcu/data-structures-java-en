@@ -28,13 +28,13 @@ public class SentinelDoublyLinkedList {
 
 	// Insert between pred and succ - no if, four link assignments: O(1)
 	Node addBetween(int v, Node pred, Node succ) {
-		Node newest = new Node(v);
-		newest.prev = pred;
-		newest.next = succ;
-		pred.next = newest;
-		succ.prev = newest;
+		Node newNode = new Node(v);
+		newNode.prev = pred;
+		newNode.next = succ;
+		pred.next = newNode;
+		succ.prev = newNode;
 		size++;
-		return newest;
+		return newNode;
 	}
 
 	Node addFirst(int v) { return addBetween(v, header, header.next); }
